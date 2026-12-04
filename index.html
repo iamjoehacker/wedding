@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Youssef Mostafa &amp; Rewan Mohamed | Jan 1, 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Luxury Serifs & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for subtle luxury icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0b2b20',
+                        emeraldRich: '#113b2d',
+                        emeraldCard: '#08271d',
+                        goldLight: '#f3e5ab',
+                        goldPrimary: '#d4af37',
+                        goldDark: '#aa8220',
+                        creamSoft: '#f9f6ee'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+                        playfair: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+                        cormorant: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Montserrat', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Foil & Surface Textures */
+        body {
+            background-color: #0b2b20;
+            color: #f9f6ee;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(17, 59, 45, 0.7) 0%, transparent 48%),
+                radial-gradient(circle at 85% 75%, rgba(17, 59, 45, 0.65) 0%, transparent 52%),
+                radial-gradient(circle at 50% 50%, #0e3427 0%, #061c14 100%);
+        }
+
+        /* Metallic Gold Foil Text Gradient */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #d4af37 55%, #f3e5ab 80%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Metallic Gold Border & Shimmer */
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            box-shadow: 0 12px 42px -10px rgba(0, 0, 0, 0.72), inset 0 0 22px rgba(212, 175, 55, 0.06);
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #c59b27 0%, #f3e5ab 50%, #b68a1e 100%);
+            color: #072017;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(243, 229, 171, 0.45);
+            filter: brightness(1.05);
+        }
+        .gold-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Interactive Gold Wax Seal */
+        .wax-seal {
+            position: relative;
+            z-index: 60;
+            pointer-events: auto;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            background: radial-gradient(circle at 35% 35%, #f6e194 0%, #d4af37 52%, #8c6614 100%);
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.7),
+                inset 0 2px 6px rgba(255, 255, 255, 0.65),
+                inset 0 -4px 10px rgba(78, 52, 6, 0.85);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .wax-seal:hover {
+            transform: scale(1.07);
+            box-shadow: 0 16px 38px rgba(212, 175, 55, 0.4), inset 0 2px 8px rgba(255, 255, 255, 0.8);
+        }
+        .wax-seal:active {
+            transform: scale(0.97);
+        }
+
+        /* Envelope Cover Curtain Reveal */
+        #envelope-overlay {
+            z-index: 50;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+        }
+        #envelope-overlay.envelope-opened {
+            opacity: 0;
+            transform: scale(1.05);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Gold Dust Canvas */
+        #gold-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Print Styles for Official Guest Pass */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-guest-pass, #printable-guest-pass * {
+                visibility: visible;
+            }
+            #printable-guest-pass {
+                position: fixed;
+                left: 50%;
+                top: 2rem;
+                transform: translateX(-50%);
+                width: 90%;
+                max-width: 440px;
+                background: #0b2b20 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #061c14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #aa8220;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-cormorant antialiased selection:bg-goldPrimary selection:text-emeraldDeep">
+
+    <!-- Ambient Gold Dust Particles Canvas -->
+    <canvas id="gold-particles"></canvas>
+
+    <!-- =====================================================================
+         1. WAX-SEAL ENVELOPE COVER OVERLAY
+    ====================================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 flex flex-col items-center justify-center bg-[#061d15] px-5 text-center">
+        <!-- Top-Right Botanical Corner SVG -->
+        <svg class="absolute top-0 right-0 w-44 h-44 sm:w-64 sm:h-64 text-goldPrimary/40 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <path d="M200 0 C150 20, 120 60, 110 120 M200 35 C165 55, 145 95, 145 155 M170 0 C130 15, 95 40, 70 85" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="110" cy="120" r="2.5" fill="currentColor"/>
+            <circle cx="145" cy="155" r="2" fill="currentColor"/>
+            <circle cx="70" cy="85" r="2.5" fill="currentColor"/>
+            <path d="M145 45 Q130 35 120 48 Q135 55 145 45 Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M125 75 Q110 68 102 82 Q117 87 125 75 Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M168 85 Q155 80 150 94 Q164 97 168 85 Z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <!-- Bottom-Left Botanical Corner SVG -->
+        <svg class="absolute bottom-0 left-0 w-44 h-44 sm:w-64 sm:h-64 text-goldPrimary/40 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none">
+            <path d="M200 0 C150 20, 120 60, 110 120 M200 35 C165 55, 145 95, 145 155 M170 0 C130 15, 95 40, 70 85" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="110" cy="120" r="2.5" fill="currentColor"/>
+            <circle cx="145" cy="155" r="2" fill="currentColor"/>
+            <path d="M145 45 Q130 35 120 48 Q135 55 145 45 Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M125 75 Q110 68 102 82 Q117 87 125 75 Z" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <!-- Envelope Flap Decorative Lines -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" preserveAspectRatio="none" viewBox="0 0 100 100">
+            <path d="M0 0 L50 48 L100 0" stroke="#d4af37" stroke-width="0.25" fill="none"/>
+            <path d="M0 100 L50 52 L100 100" stroke="#d4af37" stroke-width="0.25" fill="none"/>
+        </svg>
+
+        <div id="envelope-card" class="relative z-50 max-w-md w-full p-8 sm:p-11 rounded-3xl border border-goldPrimary/35 bg-emeraldDeep/95 shadow-2xl backdrop-blur-md">
+            <p class="font-cinzel text-xs tracking-[0.35em] uppercase text-goldLight/80 mb-3">Wedding Invitation</p>
+            <h2 class="font-cinzel text-2xl sm:text-3xl gold-foil-text tracking-wider mb-2">Youssef &amp; Rewan</h2>
+            <p class="font-cormorant italic text-lg sm:text-xl text-creamSoft/85 mb-8">Together with their families</p>
+
+            <!-- Interactive Embossed Gold Wax Seal -->
+            <button type="button" id="open-invite-btn" aria-label="Tap to Open Wedding Invitation" class="wax-seal mx-auto w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center cursor-pointer border-2 border-[#fff3c4]/60 select-none">
+                <span class="w-22 h-22 sm:w-24 sm:h-24 rounded-full border border-[#5c3e08]/35 flex flex-col items-center justify-center">
+                    <span class="font-cinzel font-bold text-2xl sm:text-3xl text-[#3b2703] tracking-widest leading-none">Y&amp;R</span>
+                    <span class="font-sans text-[9px] uppercase tracking-[0.22em] text-[#4a3205] font-semibold mt-1.5">Tap to Open</span>
+                </span>
+            </button>
+
+            <p class="mt-8 font-cinzel text-[11px] tracking-[0.28em] text-goldLight/65 uppercase">Cairo &bull; January 1, 2027</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MAIN INVITATION CONTAINER
+    ====================================================================== -->
+    <main id="main-invitation" class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-10 sm:space-y-14">
+
+        <!-- =================================================================
+             2. HERO INVITATION CARD
+        ================================================================== -->
+        <section class="relative rounded-[2rem] bg-emeraldCard/95 gold-border-glow px-6 py-12 sm:px-12 sm:py-16 text-center overflow-hidden backdrop-blur-sm reveal-up">
+
+            <!-- Inner Thin Gold Frame -->
+            <div class="absolute inset-3 sm:inset-5 rounded-[1.5rem] border border-goldPrimary/30 pointer-events-none"></div>
+
+            <!-- Top-Right Botanical Gold Flourish -->
+            <svg class="absolute -top-2 -right-2 w-40 h-40 sm:w-56 sm:h-56 text-goldPrimary/45 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <path d="M195 5 C140 25, 110 75, 95 145" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M195 35 C155 65, 140 115, 138 175" stroke="currentColor" stroke-width="1"/>
+                <path d="M160 5 C115 20, 75 50, 45 95" stroke="currentColor" stroke-width="1"/>
+                <path d="M135 55 C118 48, 108 58, 116 68 C126 72, 135 62, 135 55 Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M115 92 C98 86, 90 98, 99 107 C109 110, 116 99, 115 92 Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M158 95 C144 92, 138 104, 148 111 C157 112, 162 101, 158 95 Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M98 38 C86 28, 74 36, 80 47 C89 51, 98 44, 98 38 Z" stroke="currentColor" stroke-width="1"/>
+                <circle cx="85" cy="125" r="2" fill="currentColor"/>
+                <circle cx="152" cy="145" r="1.8" fill="currentColor"/>
+                <circle cx="62" cy="70" r="1.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Bottom-Left Botanical Gold Flourish -->
+            <svg class="absolute -bottom-2 -left-2 w-40 h-40 sm:w-56 sm:h-56 text-goldPrimary/45 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none">
+                <path d="M195 5 C140 25, 110 75, 95 145" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M195 35 C155 65, 140 115, 138 175" stroke="currentColor" stroke-width="1"/>
+                <path d="M160 5 C115 20, 75 50, 45 95" stroke="currentColor" stroke-width="1"/>
+                <path d="M135 55 C118 48, 108 58, 116 68 C126 72, 135 62, 135 55 Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M115 92 C98 86, 90 98, 99 107 C109 110, 116 99, 115 92 Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M158 95 C144 92, 138 104, 148 111 C157 112, 162 101, 158 95 Z" stroke="currentColor" stroke-width="1"/>
+                <circle cx="85" cy="125" r="2" fill="currentColor"/>
+            </svg>
+
+            <p class="font-cinzel text-xs sm:text-sm uppercase tracking-[0.32em] text-goldLight mb-6">
+                The Wedding of
+            </p>
+
+            <!-- Couple Names in Gold Foil -->
+            <div class="my-4 space-y-1">
+                <h1 class="font-cinzel font-semibold text-3xl sm:text-5xl tracking-wider gold-foil-text leading-tight">
+                    <span class="font-script text-5xl sm:text-6xl font-normal mr-1">Y</span>OUSSEF<br>
+                    <span class="text-2xl sm:text-4xl tracking-[0.18em]">MOSTAFA</span>
+                </h1>
+
+                <div class="py-2 flex items-center justify-center gap-4">
+                    <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-goldPrimary/70"></span>
+                    <span class="font-script text-3xl sm:text-4xl gold-foil-text">&amp;</span>
+                    <span class="h-[1px] w-12 sm:w-20 bg-gradient-to-l from-transparent to-goldPrimary/70"></span>
+                </div>
+
+                <h1 class="font-cinzel font-semibold text-3xl sm:text-5xl tracking-wider gold-foil-text leading-tight">
+                    <span class="font-script text-5xl sm:text-6xl font-normal mr-1">R</span>EWAN<br>
+                    <span class="text-2xl sm:text-4xl tracking-[0.18em]">MOHAMED</span>
+                </h1>
+            </div>
+
+            <!-- Invitation Phrase -->
+            <p class="mt-8 max-w-md mx-auto font-playfair text-lg sm:text-xl text-creamSoft/90 leading-relaxed">
+                Together with their families,<br>they invite you to celebrate their union
+            </p>
+
+            <!-- Divider -->
+            <div class="my-8 flex items-center justify-center">
+                <i class="fa-solid fa-diamond text-[8px] text-goldPrimary/70 mx-2"></i>
+                <div class="h-[1px] w-32 bg-goldPrimary/40"></div>
+                <i class="fa-solid fa-diamond text-[8px] text-goldPrimary/70 mx-2"></i>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="space-y-1.5">
+                <p class="font-cinzel text-lg sm:text-2xl tracking-[0.15em] gold-foil-text font-semibold">
+                    FRIDAY, JANUARY 1<sup>ST</sup>, 2027
+                </p>
+                <p class="font-cormorant text-xl sm:text-2xl text-creamSoft/95">
+                    at 6:00 PM
+                </p>
+            </div>
+
+            <!-- Venue -->
+            <div class="mt-7 space-y-1">
+                <p class="font-cinzel text-base sm:text-xl tracking-[0.2em] gold-foil-text font-medium">
+                    FOUR SEASONS HOTEL
+                </p>
+                <p class="font-cormorant text-lg sm:text-xl text-creamSoft/90 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot text-goldPrimary text-sm"></i>
+                    <span>Cairo, Egypt</span>
+                </p>
+            </div>
+
+            <!-- RSVP Deadline -->
+            <p class="mt-7 font-cormorant italic text-base sm:text-lg text-goldLight/85">
+                Kindly RSVP by December 10, 2026
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="#rsvp-section" class="w-full sm:w-auto gold-btn font-cinzel text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] px-7 py-3.5 rounded-full">
+                    RSVP Now
+                </a>
+                <a href="https://maps.google.com/?q=Four+Seasons+Hotel+Cairo+at+Nile+Plaza" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto font-cinzel text-xs uppercase tracking-[0.18em] px-6 py-3.5 rounded-full border border-goldPrimary/55 text-goldLight hover:bg-goldPrimary/15 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-goldPrimary"></i>
+                    <span>View Location</span>
+                </a>
+                <button id="download-ics-btn" type="button" class="w-full sm:w-auto font-cinzel text-xs uppercase tracking-[0.18em] px-6 py-3.5 rounded-full border border-goldPrimary/55 text-goldLight hover:bg-goldPrimary/15 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-calendar-plus text-goldPrimary"></i>
+                    <span>Add to Calendar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. LIVE COUNTDOWN TIMER (Cairo Time UTC+2)
+        ================================================================== -->
+        <section class="rounded-3xl bg-emeraldCard/85 gold-border-glow p-6 sm:p-8 text-center backdrop-blur-sm reveal-up">
+            <p class="font-cinzel text-xs uppercase tracking-[0.3em] text-goldLight/80 mb-5">Counting Down to January 1, 2027</p>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                <div class="rounded-2xl bg-emeraldDeep/95 border border-goldPrimary/30 py-3.5 px-2">
+                    <span id="cd-days" class="block font-cinzel text-2xl sm:text-4xl font-semibold gold-foil-text">00</span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-creamSoft/70 mt-1 block">Days</span>
+                </div>
+                <div class="rounded-2xl bg-emeraldDeep/95 border border-goldPrimary/30 py-3.5 px-2">
+                    <span id="cd-hours" class="block font-cinzel text-2xl sm:text-4xl font-semibold gold-foil-text">00</span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-creamSoft/70 mt-1 block">Hours</span>
+                </div>
+                <div class="rounded-2xl bg-emeraldDeep/95 border border-goldPrimary/30 py-3.5 px-2">
+                    <span id="cd-mins" class="block font-cinzel text-2xl sm:text-4xl font-semibold gold-foil-text">00</span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-creamSoft/70 mt-1 block">Mins</span>
+                </div>
+                <div class="rounded-2xl bg-emeraldDeep/95 border border-goldPrimary/30 py-3.5 px-2">
+                    <span id="cd-secs" class="block font-cinzel text-2xl sm:text-4xl font-semibold gold-foil-text">00</span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-widest text-creamSoft/70 mt-1 block">Secs</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. INTERACTIVE GUEST SIGN-IN & RSVP SECTION
+        ================================================================== -->
+        <section id="rsvp-section" class="rounded-3xl bg-emeraldCard/95 gold-border-glow p-6 sm:p-10 backdrop-blur-sm reveal-up">
+            <div class="text-center mb-8">
+                <p class="font-cinzel text-xs uppercase tracking-[0.3em] text-goldLight/80 mb-2">Kindly Respond by December 10, 2026</p>
+                <h2 class="font-cinzel text-2xl sm:text-3xl gold-foil-text">Guest Sign-In &amp; RSVP</h2>
+                <p class="mt-2 text-creamSoft/85 text-base sm:text-lg">Please sign in below to confirm your attendance and generate your Official Guest Pass.</p>
+            </div>
+
+            <!-- RSVP Form -->
+            <form id="rsvp-form" class="space-y-5 max-w-lg mx-auto" novalidate>
+                <div>
+                    <label for="guest-name" class="block font-cinzel text-xs uppercase tracking-[0.2em] text-goldLight mb-2">Full Name *</label>
+                    <input type="text" id="guest-name" required placeholder="e.g., Omar El-Shenawy"
+                        class="w-full rounded-xl bg-emeraldDeep/95 border border-goldPrimary/35 px-4 py-3 text-creamSoft placeholder-creamSoft/35 font-sans text-sm focus:outline-none focus:border-goldPrimary transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="guest-contact" class="block font-cinzel text-xs uppercase tracking-[0.2em] text-goldLight mb-2">Phone or Email *</label>
+                        <input type="text" id="guest-contact" required placeholder="+20 100 000 0000"
+                            class="w-full rounded-xl bg-emeraldDeep/95 border border-goldPrimary/35 px-4 py-3 text-creamSoft placeholder-creamSoft/35 font-sans text-sm focus:outline-none focus:border-goldPrimary transition">
+                    </div>
+
+                    <div>
+                        <label for="guest-count" class="block font-cinzel text-xs uppercase tracking-[0.2em] text-goldLight mb-2">Number of Guests</label>
+                        <select id="guest-count"
+                            class="w-full rounded-xl bg-emeraldDeep/95 border border-goldPrimary/35 px-4 py-3 text-creamSoft font-sans text-sm focus:outline-none focus:border-goldPrimary transition">
+                            <option value="1">1 Guest (Just Me)</option>
+                            <option value="2" selected>2 Guests (+1)</option>
+                            <option value="3">3 Guests (Family)</option>
+                            <option value="4">4 Guests (Family)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Attendance Radio Cards -->
+                <div>
+                    <span class="block font-cinzel text-xs uppercase tracking-[0.2em] text-goldLight mb-2">Attendance *</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="Joyfully Accepts" checked class="peer sr-only">
+                            <div class="rounded-xl border border-goldPrimary/30 bg-emeraldDeep/80 p-3.5 text-center transition peer-checked:border-goldPrimary peer-checked:bg-goldPrimary/20">
+                                <span class="font-cinzel text-sm text-creamSoft block">Joyfully Accepts</span>
+                                <span class="text-xs text-goldLight/80">See you in Cairo!</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="Regretfully Declines" class="peer sr-only">
+                            <div class="rounded-xl border border-goldPrimary/30 bg-emeraldDeep/80 p-3.5 text-center transition peer-checked:border-goldPrimary peer-checked:bg-goldPrimary/20">
+                                <span class="font-cinzel text-sm text-creamSoft block">Regretfully Declines</span>
+                                <span class="text-xs text-goldLight/80">Celebrating from afar</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="guest-note" class="block font-cinzel text-xs uppercase tracking-[0.2em] text-goldLight mb-2">Personal Note (Optional)</label>
+                    <textarea id="guest-note" rows="3" placeholder="Write a private message or dietary preference..."
+                        class="w-full rounded-xl bg-emeraldDeep/95 border border-goldPrimary/35 px-4 py-3 text-creamSoft placeholder-creamSoft/35 font-sans text-sm focus:outline-none focus:border-goldPrimary transition"></textarea>
+                </div>
+
+                <button type="submit" id="rsvp-submit-btn" class="w-full gold-btn font-cinzel text-sm font-semibold uppercase tracking-[0.22em] py-4 rounded-xl cursor-pointer">
+                    Sign In &amp; Generate Pass
+                </button>
+            </form>
+
+            <!-- =============================================================
+                 OFFICIAL GOLD & EMERALD GUEST PASS (Revealed After Sign-In)
+            ============================================================== -->
+            <div id="vip-pass-container" class="hidden mt-6 max-w-md mx-auto">
+                <div id="printable-guest-pass" class="rounded-2xl border-2 border-goldPrimary bg-gradient-to-b from-[#113b2d] to-[#071f17] p-6 sm:p-7 text-center shadow-2xl relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-goldPrimary/35 pb-3 mb-4">
+                        <span class="font-cinzel text-[10px] tracking-[0.25em] uppercase text-goldLight">Official Guest Pass</span>
+                        <span id="pass-code" class="font-mono text-xs text-goldPrimary font-bold">#YR-2027</span>
+                    </div>
+
+                    <p class="font-cinzel text-xs uppercase tracking-widest text-creamSoft/75">Admit</p>
+                    <h3 id="pass-guest-name" class="font-cinzel text-2xl sm:text-3xl gold-foil-text font-semibold mt-1">Guest Name</h3>
+                    <p id="pass-status-badge" class="inline-block mt-2.5 px-3.5 py-1 rounded-full text-xs font-sans bg-goldPrimary/20 text-goldLight border border-goldPrimary/45">
+                        Confirmed &bull; 2 Guests
+                    </p>
+
+                    <div class="my-5 py-3.5 border-y border-dashed border-goldPrimary/35 grid grid-cols-2 gap-3 text-left text-xs font-sans">
+                        <div>
+                            <span class="text-creamSoft/55 block uppercase text-[10px] tracking-wider">Date &amp; Time</span>
+                            <span class="text-creamSoft font-medium">Jan 1, 2027 &bull; 6:00 PM</span>
+                        </div>
+                        <div>
+                            <span class="text-creamSoft/55 block uppercase text-[10px] tracking-wider">Venue</span>
+                            <span class="text-creamSoft font-medium">Four Seasons, Cairo</span>
+                        </div>
+                        <div class="col-span-2 pt-1">
+                            <span class="text-creamSoft/55 block uppercase text-[10px] tracking-wider">Couple</span>
+                            <span class="text-goldLight font-medium">Youssef Mostafa &amp; Rewan Mohamed</span>
+                        </div>
+                    </div>
+
+                    <p class="font-cormorant italic text-base sm:text-lg text-goldLight/90">
+                        "Join us or see you there!"
+                    </p>
+
+                    <!-- Pass Actions -->
+                    <div class="no-print mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                        <button id="download-pass-btn" type="button" class="gold-btn font-cinzel text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-2.5 rounded-full cursor-pointer">
+                            <i class="fa-solid fa-download mr-1"></i> Save Pass Image
+                        </button>
+                        <button id="print-pass-btn" type="button" class="font-cinzel text-[11px] uppercase tracking-[0.18em] px-4 py-2.5 rounded-full border border-goldPrimary/50 text-goldLight hover:bg-goldPrimary/15 transition cursor-pointer">
+                            <i class="fa-solid fa-print mr-1"></i> Print
+                        </button>
+                    </div>
+
+                    <button id="edit-rsvp-btn" type="button" class="no-print mt-4 block mx-auto text-xs font-sans underline text-creamSoft/65 hover:text-goldLight cursor-pointer">
+                        Register another guest
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Minimal Footer -->
+        <footer class="text-center pb-8 pt-2 text-creamSoft/55 font-cinzel text-xs tracking-[0.25em] uppercase">
+            Youssef &amp; Rewan &bull; 01.01.2027 &bull; Cairo
+        </footer>
+    </main>
+
+    <!-- Custom Non-Blocking Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-emeraldDeep border border-goldPrimary text-goldLight font-sans text-xs tracking-wide shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
+        Notification message
+    </div>
+
+    <!-- =====================================================================
+         SELF-CONTAINED JAVASCRIPT (ZERO EXTERNAL DEPENDENCY FAILURES)
+    ====================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // -----------------------------------------------------------------
+            // 1. Toast Notification Helper
+            // -----------------------------------------------------------------
+            var toastTimeout = null;
+            function showToast(message) {
+                var toastBox = document.getElementById('toast-box');
+                if (!toastBox) return;
+                toastBox.textContent = message;
+                toastBox.classList.remove('opacity-0');
+                toastBox.classList.add('opacity-100');
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () {
+                    toastBox.classList.remove('opacity-100');
+                    toastBox.classList.add('opacity-0');
+                }, 3200);
+            }
+
+            // -----------------------------------------------------------------
+            // 2. Rock-Solid Wax Seal Envelope Opening Handler
+            // -----------------------------------------------------------------
+            var isEnvelopeOpened = false;
+
+            function openEnvelope(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (isEnvelopeOpened) return;
+                isEnvelopeOpened = true;
+
+                var overlay = document.getElementById('envelope-overlay');
+                if (overlay) {
+                    overlay.classList.add('envelope-opened');
+                    setTimeout(function () {
+                        overlay.style.display = 'none';
+                    }, 900);
+                }
+
+                // Trigger reveal animations immediately upon opening
+                triggerRevealAnimations();
+            }
+
+            function bindEnvelopeEvents() {
+                var openBtn = document.getElementById('open-invite-btn');
+                var overlay = document.getElementById('envelope-overlay');
+
+                if (openBtn) {
+                    openBtn.addEventListener('click', openEnvelope);
+                    openBtn.addEventListener('touchstart', openEnvelope, { passive: false });
+                }
+
+                // Event delegation fallback on the overlay container
+                if (overlay) {
+                    overlay.addEventListener('click', function (e) {
+                        if (e.target.closest('#open-invite-btn')) {
+                            openEnvelope(e);
+                        }
+                    });
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 3. Scroll & Reveal Animations
+            // -----------------------------------------------------------------
+            function triggerRevealAnimations() {
+                var revealElements = document.querySelectorAll('.reveal-up');
+                revealElements.forEach(function (el, index) {
+                    setTimeout(function () {
+                        el.classList.add('visible');
+                    }, index * 140);
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. Live Countdown Timer to January 1, 2027 18:00:00 (UTC+2 Cairo)
+            // -----------------------------------------------------------------
+            function startCountdown() {
+                var targetTime = new Date('2027-01-01T18:00:00+02:00').getTime();
+                var daysEl = document.getElementById('cd-days');
+                var hoursEl = document.getElementById('cd-hours');
+                var minsEl = document.getElementById('cd-mins');
+                var secsEl = document.getElementById('cd-secs');
+
+                function pad(num) {
+                    return num < 10 ? '0' + num : String(num);
+                }
+
+                function updateTimer() {
+                    var now = Date.now();
+                    var diff = targetTime - now;
+
+                    if (diff <= 0) {
+                        if (daysEl) daysEl.textContent = '00';
+                        if (hoursEl) hoursEl.textContent = '00';
+                        if (minsEl) minsEl.textContent = '00';
+                        if (secsEl) secsEl.textContent = '00';
+                        return;
+                    }
+
+                    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    var mins = Math.floor((diff / (1000 * 60)) % 60);
+                    var secs = Math.floor((diff / 1000) % 60);
+
+                    if (daysEl) daysEl.textContent = pad(days);
+                    if (hoursEl) hoursEl.textContent = pad(hours);
+                    if (minsEl) minsEl.textContent = pad(mins);
+                    if (secsEl) secsEl.textContent = pad(secs);
+                }
+
+                updateTimer();
+                setInterval(updateTimer, 1000);
+            }
+
+            // -----------------------------------------------------------------
+            // 5. Download .ICS Calendar File
+            // -----------------------------------------------------------------
+            function setupCalendarDownload() {
+                var icsBtn = document.getElementById('download-ics-btn');
+                if (!icsBtn) return;
+
+                icsBtn.addEventListener('click', function () {
+                    var icsContent = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Youssef & Rewan Wedding//EN',
+                        'BEGIN:VEVENT',
+                        'UID:youssef-rewan-20270101@cairo-wedding',
+                        'DTSTAMP:20261201T120000Z',
+                        'DTSTART:20270101T160000Z',
+                        'DTEND:20270101T220000Z',
+                        'SUMMARY:The Wedding of Youssef Mostafa & Rewan Mohamed',
+                        'DESCRIPTION:Together with their families, Youssef Mostafa & Rewan Mohamed invite you to celebrate their union at Four Seasons Hotel, Cairo, Egypt.',
+                        'LOCATION:Four Seasons Hotel Cairo at Nile Plaza, Cairo, Egypt',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ].join('\r\n');
+
+                    var blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                    var url = URL.createObjectURL(blob);
+                    var link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'Youssef-and-Rewan-Wedding.ics';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showToast('Calendar invite (.ics) downloaded!');
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 6. RSVP Sign-In & Official Guest Pass Generator + PNG Export
+            // -----------------------------------------------------------------
+            var currentPassData = null;
+
+            function setupRsvpForm() {
+                var rsvpForm = document.getElementById('rsvp-form');
+                var vipPassContainer = document.getElementById('vip-pass-container');
+                var editRsvpBtn = document.getElementById('edit-rsvp-btn');
+                var downloadPassBtn = document.getElementById('download-pass-btn');
+                var printPassBtn = document.getElementById('print-pass-btn');
+
+                if (!rsvpForm) return;
+
+                rsvpForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    var nameInput = document.getElementById('guest-name');
+                    var contactInput = document.getElementById('guest-contact');
+                    var countSelect = document.getElementById('guest-count');
+                    var noteInput = document.getElementById('guest-note');
+                    var checkedAttendance = document.querySelector('input[name="attendance"]:checked');
+
+                    var name = nameInput ? nameInput.value.trim() : '';
+                    var contact = contactInput ? contactInput.value.trim() : '';
+                    var guests = countSelect ? Number(countSelect.value) : 1;
+                    var status = checkedAttendance ? checkedAttendance.value : 'Joyfully Accepts';
+                    var note = noteInput ? noteInput.value.trim() : '';
+
+                    if (!name) {
+                        showToast('Please enter your full name.');
+                        if (nameInput) nameInput.focus();
+                        return;
+                    }
+                    if (!contact) {
+                        showToast('Please enter your phone number or email.');
+                        if (contactInput) contactInput.focus();
+                        return;
+                    }
+
+                    var randomCode = Math.floor(1000 + Math.random() * 9000);
+                    var passCode = '#YR-' + randomCode;
+                    var badgeText = status === 'Joyfully Accepts'
+                        ? 'Confirmed • ' + guests + (guests === 1 ? ' Guest' : ' Guests')
+                        : 'Wishes Recorded • Regretfully Declines';
+
+                    currentPassData = {
+                        code: passCode,
+                        name: name,
+                        badge: badgeText,
+                        status: status,
+                        guests: guests,
+                        note: note
+                    };
+
+                    // Save locally for this device only
+                    try {
+                        localStorage.setItem('yr_wedding_pass_2027', JSON.stringify(currentPassData));
+                    } catch (err) {
+                        // Ignore storage errors in private mode
+                    }
+
+                    renderGuestPass(currentPassData);
+                    showToast('RSVP confirmed! Your Official Guest Pass is ready.');
+                });
+
+                if (editRsvpBtn) {
+                    editRsvpBtn.addEventListener('click', function () {
+                        rsvpForm.reset();
+                        if (vipPassContainer) vipPassContainer.classList.add('hidden');
+                        rsvpForm.classList.remove('hidden');
+                    });
+                }
+
+                if (printPassBtn) {
+                    printPassBtn.addEventListener('click', function () {
+                        window.print();
+                    });
+                }
+
+                if (downloadPassBtn) {
+                    downloadPassBtn.addEventListener('click', function () {
+                        if (!currentPassData) return;
+                        downloadPassAsPng(currentPassData);
+                    });
+                }
+            }
+
+            function renderGuestPass(data) {
+                var rsvpForm = document.getElementById('rsvp-form');
+                var vipPassContainer = document.getElementById('vip-pass-container');
+                var passCodeEl = document.getElementById('pass-code');
+                var passNameEl = document.getElementById('pass-guest-name');
+                var passBadgeEl = document.getElementById('pass-status-badge');
+
+                if (passCodeEl) passCodeEl.textContent = data.code;
+                if (passNameEl) passNameEl.textContent = data.name;
+                if (passBadgeEl) passBadgeEl.textContent = data.badge;
+
+                if (rsvpForm) rsvpForm.classList.add('hidden');
+                if (vipPassContainer) vipPassContainer.classList.remove('hidden');
+            }
+
+            function downloadPassAsPng(data) {
+                try {
+                    var canvas = document.createElement('canvas');
+                    canvas.width = 900;
+                    canvas.height = 1120;
+                    var ctx = canvas.getContext('2d');
+
+                    // Emerald Gradient Background
+                    var bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                    bgGrad.addColorStop(0, '#113b2d');
+                    bgGrad.addColorStop(1, '#071f17');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Outer & Inner Gold Frames
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 6;
+                    ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+                    ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(54, 54, canvas.width - 108, canvas.height - 108);
+
+                    // Header
+                    ctx.fillStyle = '#f3e5ab';
+                    ctx.font = '600 22px Georgia, serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('OFFICIAL GUEST PASS  •  ' + data.code, canvas.width / 2, 130);
+
+                    // Couple Title
+                    ctx.fillStyle = '#d4af37';
+                    ctx.font = 'bold 42px Georgia, serif';
+                    ctx.fillText('YOUSSEF & REWAN', canvas.width / 2, 220);
+
+                    ctx.fillStyle = 'rgba(249, 246, 238, 0.75)';
+                    ctx.font = 'italic 28px Georgia, serif';
+                    ctx.fillText('The Wedding Celebration', canvas.width / 2, 268);
+
+                    // Divider
+                    ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+                    ctx.beginPath();
+                    ctx.moveTo(160, 320);
+                    ctx.lineTo(740, 320);
+                    ctx.stroke();
+
+                    // Admit Guest
+                    ctx.fillStyle = 'rgba(249, 246, 238, 0.7)';
+                    ctx.font = '22px Georgia, serif';
+                    ctx.fillText('ADMIT', canvas.width / 2, 395);
+
+                    ctx.fillStyle = '#f3e5ab';
+                    ctx.font = 'bold 48px Georgia, serif';
+                    ctx.fillText(data.name.toUpperCase(), canvas.width / 2, 465);
+
+                    ctx.fillStyle = '#d4af37';
+                    ctx.font = '26px sans-serif';
+                    ctx.fillText(data.badge, canvas.width / 2, 525);
+
+                    // Divider
+                    ctx.beginPath();
+                    ctx.moveTo(160, 585);
+                    ctx.lineTo(740, 585);
+                    ctx.stroke();
+
+                    // Event Details
+                    ctx.fillStyle = '#f9f6ee';
+                    ctx.font = 'bold 28px Georgia, serif';
+                    ctx.fillText('FRIDAY, JANUARY 1ST, 2027 • 6:00 PM', canvas.width / 2, 670);
+
+                    ctx.fillStyle = '#d4af37';
+                    ctx.font = '28px Georgia, serif';
+                    ctx.fillText('FOUR SEASONS HOTEL • CAIRO, EGYPT', canvas.width / 2, 725);
+
+                    ctx.fillStyle = 'rgba(243, 229, 171, 0.85)';
+                    ctx.font = 'italic 30px Georgia, serif';
+                    ctx.fillText('"Join us or see you there!"', canvas.width / 2, 860);
+
+                    var link = document.createElement('a');
+                    link.download = 'Youssef-Rewan-Guest-Pass.png';
+                    link.href = canvas.toDataURL('image/png');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showToast('Guest Pass saved as PNG image!');
+                } catch (err) {
+                    window.print();
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 7. Ambient Floating Gold Dust Particles
+            // -----------------------------------------------------------------
+            function initGoldParticles() {
+                var canvas = document.getElementById('gold-particles');
+                if (!canvas) return;
+                var ctx = canvas.getContext('2d');
+                var particles = [];
+                var particleCount = 38;
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+
+                resizeCanvas();
+                window.addEventListener('resize', resizeCanvas);
+
+                for (var i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 2 + 0.7,
+                        speedY: -(Math.random() * 0.35 + 0.12),
+                        speedX: (Math.random() - 0.5) * 0.25,
+                        alpha: Math.random() * 0.55 + 0.2
+                    });
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    for (var i = 0; i < particles.length; i++) {
+                        var p = particles[i];
+                        p.y += p.speedY;
+                        p.x += p.speedX;
+
+                        if (p.y < -5) {
+                            p.y = canvas.height + 5;
+                            p.x = Math.random() * canvas.width;
+                        }
+                        if (p.x < -5) p.x = canvas.width + 5;
+                        if (p.x > canvas.width + 5) p.x = -5;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(243, 229, 171, ' + p.alpha + ')';
+                        ctx.fill();
+                    }
+
+                    requestAnimationFrame(animateParticles);
+                }
+
+                animateParticles();
+            }
+
+            // -----------------------------------------------------------------
+            // Initialize Everything Safely on DOM Ready
+            // -----------------------------------------------------------------
+            function initAll() {
+                bindEnvelopeEvents();
+                startCountdown();
+                setupCalendarDownload();
+                setupRsvpForm();
+                initGoldParticles();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAll);
+            } else {
+                initAll();
+            }
+        })();
+    </script>
+</body>
+</html>
